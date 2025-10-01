@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Danh sách sản phẩm</title>
+  <style>
+    body{font-family:Arial;margin:20px}
+    table{border-collapse:collapse;width:100%}
+    th,td{border:1px solid #ddd;padding:8px}
+    .actions a{margin-right:8px}
+  </style>
+</head>
+<body>
+<header>
+  <span sec:authorize="isAuthenticated()">Xin chào, <b sec:authentication="name">user</b> | </span>
+  <a th:href="@{/login}" sec:authorize="!isAuthenticated()">Đăng nhập</a>
+  <a th:href="@{/logout}" sec:authorize="isAuthenticated()">Đăng xuất</a>
+</header>
+
+<h2>Danh sách sản phẩm</h2>
+
+<div sec:authorize="hasRole('ADMIN')">
+  <a th:href="@{/new}">+ Thêm sản phẩm</a>
+</div>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th><th>Tên</th><th>Giá</th><th>Số lượng</th><th>Mô tả</th><th sec:authorize="hasRole('ADMIN')">Hành động</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="p : ${products}">
+    <td th:text="${p.id}">1</td>
+    <td th:text="${p.name}">Product</td>
+    <td th:text="${p.price}">0</td>
+    <td th:text="${p.quantity}">0</td>
+    <td th:text="${p.description}">desc</td>
+    <td class="actions" sec:authorize="hasRole('ADMIN')">
+      <a th:href="@{'/edit/' + ${p.id}}">Sửa</a>
+      <a th:href="@{'/delete/' + ${p.id}}" onclick="return confirm('Xoá?')">Xoá</a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>

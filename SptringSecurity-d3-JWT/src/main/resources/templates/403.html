@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8"/>
+  <title>403 - Forbidden</title>
+</head>
+<body>
+<h2>403 - Bạn không có quyền truy cập trang này</h2>
+<p sec:authentication="name">User: </p>
+<p><a th:href="@{/}">Về trang chủ</a></p>
+</body>
+</html>
